@@ -90,8 +90,8 @@
   },
   "dependencies": {
     "@phcdevworks/spectre-components": "^1.26.0",
-    "@phcdevworks/spectre-tokens": "^4.16.0",
-    "@phcdevworks/spectre-ui": "^5.10.0"
+    "@phcdevworks/spectre-tokens": "^4.17.0",
+    "@phcdevworks/spectre-ui": "^5.11.0"
   },
   "allowScripts": {
     "fs-ext-extra-prebuilt@2.2.17": true
