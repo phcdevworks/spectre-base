@@ -18,8 +18,8 @@ All notable changes to this project will be documented here. The format follows 
 - The `allowScripts` entry for `fs-ext-extra-prebuilt` now names 2.2.17, the
   version `@wordpress/env` installs. With the old 2.2.7 entry, and later the
   2.2.16 entry, npm blocked its install script.
-- Updated to `spectre-tokens` 4.15.0, `spectre-ui` 5.9.0, and
-  `spectre-components` 1.25.0.
+- Updated to `spectre-tokens` 4.19.0, `spectre-ui` 5.12.0, and
+  `spectre-components` 1.28.0.
 - The `theme.json` `h1`–`h6` defaults now read spectre-tokens' heading roles
   (`--sp-heading-h*` size, line height, weight, and letter spacing) instead
   of fixed font-scale steps, so headings are mobile first: below 768px `h1`
