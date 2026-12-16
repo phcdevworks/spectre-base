@@ -16,7 +16,7 @@ If implementation is incomplete or any required check fails, keep the TODO item 
 **Package:** `@phcdevworks/spectre-base`
 **Layer:** WordPress Shell -- delivers the Spectre design system through WordPress
 **Human owner:** Bradley Potts
-**Primary AI developer:** Claude Code (claude-sonnet-4-6)
+**Primary AI developer:** Claude Code
 
 **Repository:** `spectre-base`
 **Deployable theme directory:** `spectre-theme/`
@@ -41,16 +41,16 @@ Release workflow artifacts live in `.codex/`:
 - `.codex/release-checklist.md` -- Codex release gate steps
 - `.codex/handoff-template.md` -- standard handoff summary format
 
-## Git Access — Denied
+## Git Access — Read-Only
 
-**Claude Code has zero git access in this repo, as part of a companywide
+**Claude Code has read-only git access in this repo, as part of a companywide
 policy.** Claude Code must not run `git commit`, `git push`, `git tag`, or
-any other git command — read-only or mutating — here. This supersedes the
+any other git command that changes the repository, its refs, its configuration, or a remote — here. This supersedes the
 prior commit/push/tag grant described in this repo's `AGENTS.md`. OpenAI
 Codex now executes all git operations for this repo; see `AGENTS.md` and
 `CODEX.md`.
 
-When work is ready, Claude Code stops short of any git command and hands off
+When work is ready, Claude Code stops short of any mutating git command and hands off
 to Codex (or Bradley Potts) with a summary of files changed and validation
 performed (`npm run check`).
 
@@ -77,8 +77,15 @@ npm run check:ecosystem    # Validate spectre.manifest.json against the ecosyste
 npm run lint               # ESLint (TypeScript)
 npm run lint:fix           # ESLint with auto-fix
 npm run lint:php           # PHP syntax validation (all .php in spectre-theme/)
-npm run validate           # Build, asset contract, version sync, lint, PHP lint, drift scan
+npm run check:license      # Theme-package license metadata matches the repo
+npm run check:regressions  # Node test suite for the validation gates
+npm run validate           # Build, asset contract, version sync, license, lint, PHP lint, drift scan, regressions
 npm run check              # Full gate: validate + check:ecosystem
+npm run check:styles       # Style precedence check (Playwright, WordPress smoke CI)
+npm run check:accessibility # Accessibility check (Playwright, WordPress smoke CI)
+npm run check:dependencies # Dependency report
+npm run package:theme      # Build spectre-theme.zip for distribution
+npm run create:child -- <name> # Generate a child theme
 npm run format             # Prettier formatting
 ```
 
@@ -108,8 +115,10 @@ spectre-base/
 │   ├── dist/               # Vite build output (never edit directly)
 │   ├── template-parts/     # Reusable PHP template fragments
 │   └── *.php               # WordPress template hierarchy
-├── scripts/
-│   └── check-theme-asset-contract.ts  # Asset contract validator
+├── scripts/                # TypeScript gate, packaging, and tooling scripts
+│   ├── check-*.ts          # Asset, drift, license, style, accessibility, version gates
+│   ├── validation.test.ts  # Regression tests for the gates
+│   └── *.ts                # Child theme, packaging, screenshots, release, dependency report
 ├── .codex/                 # Codex release artifacts (checklist, handoff template)
 ├── AGENTS.md               # Multi-agent coordination guide (all AI agents read this)
 ├── vite.config.ts          # Build configuration
@@ -121,7 +130,7 @@ spectre-base/
 | Script | Purpose |
 |---|---|
 | `npm run check` | Full gate: `validate` + `check:ecosystem` |
-| `npm run validate` | Build, asset contract, version sync, lint, PHP lint, drift scan |
+| `npm run validate` | Build, asset contract, version sync, license, lint, PHP lint, drift scan, regression tests |
 | `npm run build` | TypeScript check and Vite production build |
 | `npm run check:assets` | Validate Vite manifest and theme asset contract |
 | `npm run check:version-sync` | Verify README, lockfile, and WordPress metadata versions match `package.json` |
@@ -129,6 +138,8 @@ spectre-base/
 | `npm run lint:php` | PHP syntax validation |
 | `npm run check:drift` | Scan for hardcoded visual values and drift |
 | `npm run check:ecosystem` | Validate `spectre.manifest.json` against the Spectre ecosystem contract |
+| `npm run check:license` | Verify theme-package license metadata matches the repository |
+| `npm run check:regressions` | Run the regression tests for the validation gates |
 
 ## Drift Check
 

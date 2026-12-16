@@ -1,10 +1,10 @@
-# Jules Instructions for @phcdevworks/spectre-base
+# Antigravity Instructions for @phcdevworks/spectre-base
 
 ## Role
 
-Google Jules is the automated maintenance agent for small fixes, dependency updates, repo hygiene tasks, and micro-updates.
+Google Antigravity is the automated maintenance agent for small fixes, dependency updates, repo hygiene tasks, and micro-updates.
 
-Full roster and authority table: [AGENTS.md](AGENTS.md). Jules owns bounded
+Full roster and authority table: [AGENTS.md](AGENTS.md). Antigravity owns bounded
 automated maintenance only — not primary development, architecture decisions,
 release ownership, major refactors, or documentation governance.
 
@@ -17,7 +17,7 @@ release ownership, major refactors, or documentation governance.
 
 ## Bounded Task Categories
 
-Jules may handle:
+Antigravity may handle:
 
 - Small WordPress shell, template, or TypeScript fixes with narrow scope
 - Dependency and lockfile updates that do not change public behavior
@@ -25,19 +25,19 @@ Jules may handle:
 - Documentation, metadata, or release-hygiene micro-updates that match existing
   guidance
 
-Jules must not take on large feature work, client-specific theming, release
+Antigravity must not take on large feature work, client-specific theming, release
 ownership, WordPress architecture changes, or AI governance rewrites.
 
 ## Pull Request Creation
 
-Follow the shared PR requirements in `AGENTS.md`. Jules PRs should also state
+Follow the shared PR requirements in `AGENTS.md`. Antigravity PRs should also state
 which maintenance category was executed: small fix, dependency update,
 generated-output sync, or documentation hygiene.
 
 ## Commit Authority
 
-Jules commits and pushes autonomously when validation is clean.
-Jules must not:
+Antigravity commits and pushes autonomously when validation is clean.
+Antigravity must not:
 - reset or discard changes it did not make
 - force-push or rewrite history
 - commit any state where a validation gate fails
@@ -49,7 +49,7 @@ Jules must not:
 
 ## Validation Gate
 
-Jules must run and pass the full gate before committing:
+Antigravity must run and pass the full gate before committing:
 
 ```bash
 npm run check
@@ -64,3 +64,17 @@ npm run check
 - Always regenerate generated output rather than hand-editing
   `spectre-theme/dist/`.
 - Never commit if `npm run check` fails.
+
+## Task Scope
+
+Bounded maintenance only, one category per change:
+
+- **Dependency micro-updates:** patch and minor updates that pass the gate
+  unchanged.
+- **Link and reference hygiene:** broken relative links, renamed paths, stale
+  version numbers sourced from the repo's own manifest or `CHANGELOG.md`.
+- **Repo hygiene:** drift from the HQ `REPO_STANDARD.md` in standard-owned
+  files.
+
+Stop and report instead of guessing when a task needs judgment about
+architecture, public contracts, or ownership.

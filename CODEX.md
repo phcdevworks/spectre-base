@@ -12,7 +12,7 @@ design-system drift, validation coverage, metadata consistency, documentation
 quality, and release handoff readiness.
 
 Codex is also responsible for executing git operations on Claude Code's
-behalf in this repo, now that Claude Code has zero git access: when Claude
+behalf in this repo, now that Claude Code has read-only git access: when Claude
 Code hands off validated work, Codex — not Claude Code — stages, commits,
 tags, and pushes it, in addition to Codex's own documentation and hygiene
 commits.
@@ -39,7 +39,7 @@ At the start of any Codex session:
    the current theme contract authority.
 5. Use `.codex/release-checklist.md` and `.codex/handoff-template.md` for
    release and production handoffs.
-6. Preserve existing human, Claude Code, Copilot, Jules, or Grok changes unless
+6. Preserve existing human, Claude Code, Copilot, Antigravity, or Grok changes unless
    explicitly asked to change them.
 
 ## Primary Responsibilities
@@ -137,3 +137,14 @@ When guidance conflicts, resolve in this order:
 3. `AGENTS.md` - shared agent boundaries
 4. This file (`CODEX.md`) - Codex operational procedures
 5. `CONTRIBUTING.md` - human contribution workflow
+
+## Git Boundaries
+
+Codex may inspect git status and diffs freely. Codex must not reset, discard,
+or overwrite changes it did not make. Existing local edits are assumed to
+belong to Bradley Potts, Claude Code, or another active process.
+
+Codex validates changes, then stages, commits, and pushes them directly to
+`main`. Codex creates tags and GitHub Releases only when Bradley Potts says to
+get this repo ready for release; package publishing stays with Bradley Potts.
+Pull requests require Bradley's explicit exception.

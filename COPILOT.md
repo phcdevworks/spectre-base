@@ -37,3 +37,8 @@ Follow the shared PR requirements in `AGENTS.md`.
 - Lead implementation rules: `CLAUDE.md`
 - Release/readiness rules: `CODEX.md`
 - GitHub-integrated support summary: `.github/copilot-instructions.md`
+
+## Source of Detailed Guidance
+
+Primary Copilot guidance lives in `.github/copilot-instructions.md` (where
+present). Shared repo boundaries live in `AGENTS.md`.

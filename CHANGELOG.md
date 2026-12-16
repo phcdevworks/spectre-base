@@ -4,17 +4,25 @@ All notable changes to this project will be documented here. The format follows 
 
 ## [Unreleased]
 
-### Security
-
-- `npm audit` now reports 0 vulnerabilities. Before, it reported 15 (1 high,
-  14 moderate). New dev-dependency overrides: `@wordpress/env` gets
-  `rimraf` ^6.1.4, which brings patched `glob` and `minimatch`.
-  `@wp-playground/storage` gets `isomorphic-git` ^1.44.14, which fixes the
-  path traversal and symlink write advisories. `@typescript-eslint/typescript-estree`
-  gets `minimatch` ^11.0.8.
-
 ### Changed
 
+- Brought the repo to the companywide repo standard (`REPO_STANDARD.md` in both
+  HQ roots, 2026-12-15): standard `.editorconfig`, `.gitattributes`, and
+  `.claude/settings.json`, Dependabot config, and issue templates; every agent
+  guide carries the required sections; guides name Claude Code without a model
+  ID. Retired issue templates `docs_request.md`; their standard replacements
+  cover them.
+- Google Antigravity replaces Google Jules as the bounded automated-maintenance
+  agent (Bradley Potts, 2026-12-15), with the same scope and commit authority:
+  `JULES.md` is now `ANTIGRAVITY.md`, and every agent guide names Antigravity.
+- Claude Code now has read-only git access here, as companywide (Bradley
+  Potts, 2026-12-12): it may read status, diffs, and history, and every
+  mutating git command stays denied in the agent guides and
+  `.claude/settings.json`. Codex still executes all commits and pushes.
+- `CLAUDE.md` now lists every gate script (`check:license`,
+  `check:regressions`, `check:styles`, `check:accessibility`,
+  `check:dependencies`) and the full `validate` sequence; README names npm
+  12.2.3, matching `packageManager`.
 - The `allowScripts` entry for `fs-ext-extra-prebuilt` now names 2.2.17, the
   version `@wordpress/env` installs. With the old 2.2.7 entry, and later the
   2.2.16 entry, npm blocked its install script.
@@ -51,6 +59,15 @@ All notable changes to this project will be documented here. The format follows 
   margin reset, which 5.7.0 fixes. A quote directly after a heading still
   restates the heading-after step in the theme, because spectre-ui's
   `* + blockquote` step outranks it.
+
+### Security
+
+- `npm audit` now reports 0 vulnerabilities. Before, it reported 15 (1 high,
+  14 moderate). New dev-dependency overrides: `@wordpress/env` gets
+  `rimraf` ^6.1.4, which brings patched `glob` and `minimatch`.
+  `@wp-playground/storage` gets `isomorphic-git` ^1.44.14, which fixes the
+  path traversal and symlink write advisories. `@typescript-eslint/typescript-estree`
+  gets `minimatch` ^11.0.8.
 
 ## [v4.1.0] - 2026-10-11
 

@@ -35,7 +35,7 @@ token-driven visual language as the rest of the ecosystem.
 | Claude Code | [CLAUDE.md](CLAUDE.md) |
 | Codex | [CODEX.md](CODEX.md) |
 | Copilot | [COPILOT.md](COPILOT.md) |
-| Jules | [JULES.md](JULES.md) |
+| Antigravity | [ANTIGRAVITY.md](ANTIGRAVITY.md) |
 | Grok  | [GROK.md](GROK.md)   |
 | Roadmap | [ROADMAP.md](ROADMAP.md) |
 | Todo | [TODO.md](TODO.md) |
@@ -144,7 +144,7 @@ prevention rules that apply to all contributors and AI agents.
 
 ## Installation
 
-**Prerequisites:** Node.js `>=24.18.0`, npm `12.2.0`, PHP 8.2, and
+**Prerequisites:** Node.js `>=24.18.0`, npm `12.2.3`, PHP 8.2, and
 [ripgrep](https://github.com/BurntSushi/ripgrep#installation) (required for
 `check:drift`).
 
@@ -929,16 +929,16 @@ This pattern works in both the classic editor and the block editor.
 
 ## AI And Automation Boundaries
 
-Claude Code (`claude-sonnet-4-6`) is the primary development agent for this
+Claude Code is the primary development agent for this
 repository. Codex handles releases, including cutting tagged releases and
-GitHub Releases, and production stabilization. Jules handles small automated
+GitHub Releases, and production stabilization. Antigravity handles small automated
 fixes and dependency updates. GitHub Copilot provides development support.
 
-All AI agents with repository access (Claude Code, Codex, Copilot, Jules)
-have commit, push, and tag authority in this repository. Publishing to npm
-and WordPress.org submission remain Bradley Potts's sole authority. See
-[AGENTS.md](AGENTS.md) for the full commit-policy and release-authority
-grant.
+Claude Code has read-only git access. Codex, Copilot, and Antigravity have
+commit, push, and tag authority; Grok may commit and push its own work but may
+not create tags. Publishing to npm and WordPress.org submission remain Bradley
+Potts's sole authority. See [AGENTS.md](AGENTS.md) for the full commit-policy
+and release-authority grant.
 
 **Protected from automated change:** the Golden Rule (CMS delivers, design
 system defines -- no local token overrides or hardcoded values), PHP template
