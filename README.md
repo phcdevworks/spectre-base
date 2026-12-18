@@ -892,7 +892,31 @@ built CSS and the PHP global-style wrapper in both stylesheet orders. Run
 `npm run screenshot:install` first to install Chromium. The WordPress smoke
 workflow runs this browser check separately from the full validation gate.
 
-## Spectre Icons Integration
+## Icons
+
+### `sp-icon` and the Lucide set
+
+The theme bundle defines `sp-icon` and registers the Lucide set from
+`@phcdevworks/spectre-ui/icons`, the component's default set, so templates
+can render any Lucide icon by name with no plugin:
+
+```php
+<sp-icon-box><sp-icon name="newspaper"></sp-icon></sp-icon-box>
+<sp-icon name="shield-check" size="lg" label="<?php esc_attr_e('Secure', 'my-child'); ?>"></sp-icon>
+```
+
+Names match case- and punctuation-insensitively, so `shield-check` and
+`ShieldCheck` are the same icon. Without `label` the icon is decorative and
+hidden from assistive technology.
+
+The Lucide set is a separate chunk of about 110 kB gzipped. The theme
+fetches it only on a page that has an `sp-icon` with no `set`, an empty
+`set`, or `set="lucide"`, including one added after load. Pages without icons
+never download it. Other sets (`mdi`, `brands`, `fa-*`) are not bundled; a
+child theme that needs one registers it with `registerIconSet()` from
+`@phcdevworks/spectre-components`.
+
+### Spectre Icons plugin
 
 This theme is compatible with the
 [spectre-icons](https://wordpress.org/plugins/spectre-icons/) WordPress plugin.

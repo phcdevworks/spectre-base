@@ -4,6 +4,16 @@ All notable changes to this project will be documented here. The format follows 
 
 ## [Unreleased]
 
+### Added
+
+- `<sp-icon name="…">` now renders in WordPress. The theme bundle registers
+  the Lucide set from `@phcdevworks/spectre-ui/icons` (the component's
+  default set), so a template can put `sp-icon` inside `sp-icon-box` with no
+  plugin. The set ships as its own chunk (about 110 kB gzipped) and is
+  fetched only on a page that has a Lucide `sp-icon`, including one inserted
+  after load; the main bundle is unchanged in size. A downstream integration
+  can now delete its hand-copied Lucide path table.
+
 ### Changed
 
 - Brought the repo to the companywide repo standard (`REPO_STANDARD.md` in both
