@@ -361,6 +361,24 @@ function spectre_base_enqueue_assets() {
 }
 add_action("wp_enqueue_scripts", "spectre_base_enqueue_assets");
 
+/**
+ * Prints type="module" on the scripts marked with the "type" data above.
+ *
+ * WordPress stores wp_script_add_data(..., "type", "module") but never prints
+ * it, so without this the tags load as classic scripts. The production bundle
+ * is an ES module since the Lucide set became a lazily imported chunk: the
+ * entry exports what that chunk imports, and a classic script containing
+ * `export` is a syntax error that stops every sp-* component from defining.
+ */
+function spectre_base_module_script_tag($tag, $handle) {
+    if (wp_scripts()->get_data($handle, "type") !== "module" || str_contains($tag, ' type="module"')) {
+        return $tag;
+    }
+
+    return preg_replace('/<script(?: type=([\'"])text\/javascript\1)?/', '<script type="module"', $tag, 1);
+}
+add_filter("script_loader_tag", "spectre_base_module_script_tag", 10, 2);
+
 function spectre_base_add_editor_styles() {
     $manifest_path = get_template_directory() . "/dist/.vite/manifest.json";
     if (!file_exists($manifest_path)) {

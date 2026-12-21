@@ -14,6 +14,15 @@ All notable changes to this project will be documented here. The format follows 
   after load; the main bundle is unchanged in size. A downstream integration
   can now delete its hand-copied Lucide path table.
 
+### Fixed
+
+- The theme bundle loads as an ES module again. WordPress stores
+  `wp_script_add_data(..., "type", "module")` but never prints it, and once
+  the Lucide chunk split the entry into a module that `export`s, the classic
+  `<script>` tag threw a syntax error and no `sp-*` component rendered. A
+  `script_loader_tag` filter (`spectre_base_module_script_tag()`) now prints
+  `type="module"` on every script marked that way, production and dev.
+
 ### Changed
 
 - Brought the repo to the companywide repo standard (`REPO_STANDARD.md` in both
